@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buscador de Fichas RHO - Osinergmin</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 520px;
+      margin: 4rem auto;
+      padding: 0 1.2rem;
+      color: #1f2937;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    p { color: #4b5563; margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.85rem;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #0b57d0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #0842a0; }
+  </style>
+</head>
+<body>
+  <h1>Fichas RHO - Osinergmin</h1>
+  <p>Ingresa el código para abrir o descargar la ficha desde OneDrive.</p>
+
+  <form id="buscador">
+    <input id="codigo" type="text" placeholder="Ej. 12345-67890" required autocomplete="off" />
+    <button type="submit">Abrir / Descargar Ficha</button>
+  </form>
+
+  <script>
+    const BASE_URL = "https://osinergmin-my.sharepoint.com/personal/lchavezy_osinergmin_gob_pe/Documents/FICHAS%20DE%20RHO/";
+
+    document.getElementById("buscador").addEventListener("submit", (e) => {
+      e.preventDefault();
+      let cod = document.getElementById("codigo").value.trim();
+      if (!cod) return;
+
+      // Si el usuario no escribió ".pdf", se lo agrega automáticamente
+      if (!cod.toLowerCase().endsWith(".pdf")) {
+        cod += ".pdf";
+      }
+
+      const url = BASE_URL + encodeURIComponent(cod);
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
