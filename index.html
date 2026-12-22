@@ -13,7 +13,7 @@
       color: #1f2937;
     }
     h1 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-    p { color: #4b5563; margin-top: 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
+    p { color: #4b5563; margin-top: 0; margin-bottom: 1.2rem; font-size: 0.95rem; }
     input {
       width: 100%;
       box-sizing: border-box;
@@ -35,31 +35,86 @@
       cursor: pointer;
     }
     button:hover { background: #0842a0; }
+    .mensaje {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .mensaje.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .mensaje.info {
+      display: block;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .nota-contacto {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
   </style>
 </head>
 <body>
   <h1>Fichas RHO - Osinergmin</h1>
   <p>Ingresa el código para abrir o descargar la ficha desde OneDrive.</p>
 
-  <form id="buscador">
-    <input id="codigo" type="text" placeholder="Ej. 12345-67890" required autocomplete="off" />
+  <form id="buscador" novalidate>
+    <input id="codigo" type="text" placeholder="Ej. 12345-67890" autocomplete="off" />
     <button type="submit">Abrir / Descargar Ficha</button>
   </form>
 
+  <div id="mensaje" class="mensaje" role="alert"></div>
+
+  <div class="nota-contacto">
+    ¿El código no existe o no abre el PDF? Verifica que esté bien escrito o comunícate con
+    <strong>María Silva</strong> (Oficina Regional Piura).
+  </div>
+
   <script>
     const BASE_URL = "https://osinergmin-my.sharepoint.com/personal/lchavezy_osinergmin_gob_pe/Documents/FICHAS%20DE%20RHO/";
+    const form = document.getElementById("buscador");
+    const input = document.getElementById("codigo");
+    const mensaje = document.getElementById("mensaje");
 
-    document.getElementById("buscador").addEventListener("submit", (e) => {
+    function mostrarMensaje(texto, tipo) {
+      mensaje.textContent = texto;
+      mensaje.className = `mensaje ${tipo}`;
+    }
+
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      let cod = document.getElementById("codigo").value.trim();
-      if (!cod) return;
+      let cod = input.value.trim();
 
-      // Si el usuario no escribió ".pdf", se lo agrega automáticamente
-      if (!cod.toLowerCase().endsWith(".pdf")) {
-        cod += ".pdf";
+      // Quita ".pdf" si el usuario lo escribió para validar el código base
+      const sinExtension = cod.toLowerCase().endsWith(".pdf") ? cod.slice(0, -4) : cod;
+
+      // Ajusta esta regla si tus códigos usan letras, guiones o un largo fijo
+      const formatoValido = /^[A-Za-z0-9_-]{3,40}$/.test(sinExtension);
+
+      if (!sinExtension || !formatoValido) {
+        mostrarMensaje(
+          "Ingresa un código válido (sin espacios ni símbolos raros). Si el problema continúa, comunícate con María Silva.",
+          "error"
+        );
+        return;
       }
 
-      const url = BASE_URL + encodeURIComponent(cod);
+      const archivo = `${sinExtension}.pdf`;
+      const url = BASE_URL + encodeURIComponent(archivo);
+
+      mostrarMensaje(
+        `Intentando abrir ${archivo}. Si no aparece o figura como no registrado, revisa el código o comunícate con María Silva.`,
+        "info"
+      );
       window.open(url, "_blank", "noopener");
     });
   </script>
