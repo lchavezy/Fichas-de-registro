@@ -65,7 +65,7 @@
 </head>
 <body>
   <h1>Fichas RHO - Osinergmin</h1>
-  <p>Ingresa el código para abrir o descargar la ficha desde OneDrive.</p>
+  <p>Ingresa el código de osinergmin para abrir o descargar la ficha desde OneDrive.</p>
 
   <form id="buscador" novalidate>
     <input id="codigo" type="text" placeholder="Ej. 12345-67890" autocomplete="off" />
@@ -102,7 +102,7 @@
 
       if (!sinExtension || !formatoValido) {
         mostrarMensaje(
-          "Ingresa un código válido (sin espacios ni símbolos raros). Si el problema continúa, comunícate con María Silva.",
+          "Ingresa un código válido (sin espacios ni símbolos raros). Si el problema continúa, comunícate con Practicante Hidrocarburos.",
           "error"
         );
         return;
@@ -112,7 +112,7 @@
       const url = BASE_URL + encodeURIComponent(archivo);
 
       mostrarMensaje(
-        `Intentando abrir ${archivo}. Si no aparece o figura como no registrado, revisa el código o comunícate con María Silva.`,
+        `Intentando abrir ${archivo}. Si no aparece o figura como no registrado, revisa el código o comunícate con Practicante Hidrocarburos.`,
         "info"
       );
       window.open(url, "_blank", "noopener");
